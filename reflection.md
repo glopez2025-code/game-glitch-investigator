@@ -1,43 +1,21 @@
-# 💭 Reflection: Game Glitch Investigator
-
-Answer each question in 3 to 5 sentences. Be specific and honest about what actually happened while you worked. This is about your process, not trying to sound perfect.
+# Reflection: Game Glitch Investigator
 
 ## 1. What was broken when you started?
 
-- What did the game look like the first time you ran it?
-- List at least two concrete bugs you noticed at the start  
-  (for example: "the secret number kept changing" or "the hints were backwards").
-
----
+When I first ran the game, it would accept guesses but it did not show the higher or lower hints. If I guessed a number that was too high or too low, nothing happened. The only feedback that worked was when the correct number was guessed. That meant the logic for checking guesses was not being used properly after submitting a guess.
 
 ## 2. How did you use AI as a teammate?
 
-- Which AI tools did you use on this project (for example: ChatGPT, Gemini, Copilot)?
-- Give one example of an AI suggestion that was correct (including what the AI suggested and how you verified the result).
-- Give one example of an AI suggestion that was incorrect or misleading (including what the AI suggested and how you verified the result).
-
----
+I used GitHub Copilot to help review the code and locate where the guess was being handled in app.py. With Copilot’s suggestions, I looked at the section where guesses were submitted and noticed that the function that checks the guess was not being called. After adding the correct function call, the hints started working.
 
 ## 3. Debugging and testing your fixes
 
-- How did you decide whether a bug was really fixed?
-- Describe at least one test you ran (manual or using pytest)  
-  and what it showed you about your code.
-- Did AI help you design or understand any tests? How?
+After fixing the logic, I ran the game again to test it manually. I made guesses that were higher and lower than the secret number to confirm the correct hints appeared. I also created pytest tests in test_game_logic.py to verify that the check_guess() function returns "Too High", "Too Low", and "Win" for different inputs. Running pytest showed that all tests passed.
 
----
+## 4. What did you learn from this process?
 
-## 4. What did you learn about Streamlit and state?
-
-- In your own words, explain why the secret number kept changing in the original app.
-- How would you explain Streamlit "reruns" and session state to a friend who has never used Streamlit?
-- What change did you make that finally gave the game a stable secret number?
-
----
+This assignment showed me how important it is to separate the logic from the user interface. Moving the logic into logic_utils.py made the code easier to test. It also showed me that even if a program runs, parts of the logic might not actually be connected correctly.
 
 ## 5. Looking ahead: your developer habits
 
-- What is one habit or strategy from this project that you want to reuse in future labs or projects?
-  - This could be a testing habit, a prompting strategy, or a way you used Git.
-- What is one thing you would do differently next time you work with AI on a coding task?
-- In one or two sentences, describe how this project changed the way you think about AI generated code.
+One habit I want to keep using is writing simple tests after fixing a bug. The tests helped confirm that the logic worked the way it should. I also learned that AI tools can help find issues faster, but it is still important to run the code and verify the results myself.

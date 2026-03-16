@@ -41,4 +41,4 @@ It wrote the code, ran away, and now the game is unplayable.
 
 Additional pytest tests were added to `tests/test_game_logic.py` to verify edge cases for the `check_guess()` function. These tests cover scenarios such as negative guesses (e.g., -10 compared to a positive secret), decimal values converted to integers (e.g., 50.5 becoming 50), and very large guesses (e.g., 1000 compared to a smaller secret). This ensures the game logic handles unusual inputs correctly.
 
-![Pytest Results](pytest_screenshot.png)
+![Pytest Results](pytest_results.png)

@@ -31,7 +31,9 @@ It wrote the code, ran away, and now the game is unplayable.
 
 ## 📸 Demo
 
-- [ ] [Insert a screenshot of your fixed, winning game here]
+- 📷 Demo
+
+![Winning Game Screenshot](game_win.png)
 
 ## 🚀 Stretch Features
 
